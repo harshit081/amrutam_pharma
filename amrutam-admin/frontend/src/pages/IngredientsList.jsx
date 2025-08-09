@@ -31,9 +31,21 @@ const IngredientsList = () => {
       });
 
       if (response.ok) {
-        const data = await response.json();
-        // Ensure data is an array
-        setIngredients(Array.isArray(data) ? data : []);
+        const result = await response.json();
+        console.log('API Response:', result); // Debug log
+        
+        // Handle both direct array and nested data structure
+        let ingredientsData = [];
+        if (Array.isArray(result)) {
+          ingredientsData = result;
+        } else if (result.success && Array.isArray(result.data)) {
+          ingredientsData = result.data;
+        } else if (result.data && Array.isArray(result.data)) {
+          ingredientsData = result.data;
+        }
+        
+        console.log('Processed ingredients:', ingredientsData); // Debug log
+        setIngredients(ingredientsData);
       } else {
         const errorData = await response.json();
         setError(errorData.message || 'Failed to fetch ingredients');
@@ -80,6 +92,14 @@ const IngredientsList = () => {
     ingredient.scientificName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     ingredient.sanskritName?.toLowerCase().includes(searchTerm.toLowerCase())
   ) : [];
+
+  console.log('Component state:', { 
+    loading, 
+    error, 
+    ingredientsCount: ingredients.length, 
+    filteredCount: filteredIngredients.length,
+    ingredients: ingredients.slice(0, 2) // First 2 ingredients for debugging
+  });
 
   if (loading) {
     return (
@@ -139,6 +159,13 @@ const IngredientsList = () => {
           <p className="text-red-700">{error}</p>
         </div>
       )}
+
+      {/* Debug Info - Remove this after fixing */}
+      <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+        <p className="text-blue-700 text-sm">
+          Debug: {ingredients.length} ingredients loaded, {filteredIngredients.length} after filtering
+        </p>
+      </div>
 
       {/* Ingredients List */}
       <div className="bg-white rounded-lg shadow-sm border border-pale-gray">
