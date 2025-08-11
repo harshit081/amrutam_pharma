@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
 import IngredientsList from './pages/IngredientsList';
 import AddIngredient from './pages/AddIngredient';
+import EditIngredient from './pages/EditIngredient';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 
@@ -62,6 +63,13 @@ function App() {
           <ProtectedRoute>
             <Layout>
               <AddIngredient />
+            </Layout>
+          </ProtectedRoute>
+        } />
+        <Route path="/ingredients/edit/:id" element={
+          <ProtectedRoute>
+            <Layout>
+              <EditIngredient />
             </Layout>
           </ProtectedRoute>
         } />
